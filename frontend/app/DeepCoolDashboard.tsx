@@ -83,7 +83,7 @@ export function DeepCoolDashboard() {
     if (mode !== "live") return;
 
     setConnection("waiting");
-    setNotice("Waiting for a measurement from your ESP32…");
+    setNotice("Waiting for a measurement from your ARDUINO UNO…");
 
     const stream = new EventSource(`${API_URL}/api/measurements/stream`);
 
@@ -96,7 +96,7 @@ export function DeepCoolDashboard() {
       const data = JSON.parse(event.data) as Reading;
       recordReading(data);
       setConnection("online");
-      setNotice(`Receiving ${data.deviceId ?? "ESP32"} measurements.`);
+      setNotice(`Receiving ${data.deviceId ?? "ARDUINO UNO"} measurements.`);
     };
 
     stream.onerror = () => {
@@ -322,7 +322,7 @@ export function DeepCoolDashboard() {
         </a>
         <div className="mode-switch" aria-label="Data source">
           <button className={mode === "simulation" ? "active" : ""} onClick={() => setMode("simulation")}>Simulation</button>
-          <button className={mode === "live" ? "active" : ""} onClick={() => setMode("live")}>ESP32 Live</button>
+          <button className={mode === "live" ? "active" : ""} onClick={() => setMode("live")}>ARDUINO UNO</button>
         </div>
       </header>
 
@@ -432,16 +432,16 @@ export function DeepCoolDashboard() {
             <button onClick={drySoil}><span>−</span> Dry soil 18%</button>
           </div>
         ) : (
-          <div className={`live-device ${connection}`}><i /><div><small>DEVICE</small><b>{reading.deviceId ?? "Waiting for ESP32"}</b>{typeof reading.rssi === "number" && <span>Wi-Fi {reading.rssi} dBm</span>}</div></div>
+          <div className={`live-device ${connection}`}><i /><div><small>DEVICE</small><b>{reading.deviceId ?? "Waiting for ARDUINO UNO"}</b>{typeof reading.rssi === "number" && <span>Wi-Fi {reading.rssi} dBm</span>}</div></div>
         )}
       </section>
 
       <section className="data-path">
         <div><span className="step-number">01</span><i className="path-icon">⌁</i><b>Roof sensors</b><p>DS18B20 + YL-69 measure the prototype.</p></div>
         <span className="path-arrow">→</span>
-        <div><span className="step-number">02</span><i className="path-icon">▣</i><b>ESP32</b><p>Reads sensors and controls the relay.</p></div>
+        <div><span className="step-number">02</span><i className="path-icon">▣</i><b>ARDUINO UNO</b><p>Reads sensors and controls the relay.</p></div>
         <span className="path-arrow">→</span>
-        <div><span className="step-number">03</span><i className="path-icon">⌁</i><b>Wi-Fi backend</b><p>Receives a small JSON update every 2 seconds.</p></div>
+        <div><span className="step-number">03</span><i className="path-icon">⌁</i><b>USB Bridge</b><p>Receives a small JSON update every 2 seconds.</p></div>
         <span className="path-arrow">→</span>
         <div><span className="step-number">04</span><i className="path-icon">◫</i><b>This dashboard</b><p>Displays live measurements and pump state.</p></div>
       </section>

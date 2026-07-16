@@ -8,7 +8,7 @@ let latest = {
   temperature: 31.8,
   moisture: 58,
   pumpOn: false,
-  deviceId: "Waiting for ESP32",
+  deviceId: "Waiting for ARDUINO UNO",
   rssi: null,
   receivedAt: new Date().toISOString(),
 };
@@ -93,7 +93,7 @@ const server = createServer((request, response) => {
           temperature: Number(input.temperature.toFixed(2)),
           moisture: Number(input.moisture.toFixed(1)),
           pumpOn: input.pumpOn,
-          deviceId: typeof input.deviceId === "string" ? input.deviceId.slice(0, 64) : "DeepCool ESP32",
+          deviceId: typeof input.deviceId === "string" ? input.deviceId.slice(0, 64) : "DeepCool ARDUINO UNO",
           rssi: isNumber(input.rssi) ? Math.round(input.rssi) : null,
           receivedAt: new Date().toISOString(),
         };

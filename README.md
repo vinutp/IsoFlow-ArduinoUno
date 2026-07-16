@@ -38,9 +38,9 @@ IsoFlow-ArduinoUno/
 │   ├── app/
 │   ├── public/
 │   └── package.json
-└── arduino/
-    └── isoflow_uno/
-        └── isoflow_uno.ino
+└── arduinoUno/
+    └── deepcool_arduino/
+        └── deepcool_arduino.ino
 ```
 
 The Arduino sketch may be stored elsewhere, but keeping it inside an `arduino/isoflow_uno/` folder makes the repository easier to understand.
